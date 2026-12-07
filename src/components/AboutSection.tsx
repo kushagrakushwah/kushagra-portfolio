@@ -1,34 +1,45 @@
 import { GraduationCap, Calendar, MapPin } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 
-const educationData = [
+interface EducationItem {
+  year: string;
+  title: string;
+  institution: string;
+  location: string;
+  coursework?: string[];
+}
+
+const educationData: EducationItem[] = [
   {
     year: '2024 – 2028',
     title: 'B.Tech in Computer Science and Engineering',
     institution: 'Visvesvaraya National Institute of Technology (VNIT)',
-    location: 'Nagpur',
+    location: 'Nagpur, Maharashtra',
+    coursework: [
+      'Data Structures & Algorithms',
+      'Operating Systems',
+      'DBMS',
+      'OOPs (C++)',
+      'Artificial Intelligence',
+      'Discrete Mathematics',
+      'Probability & Statistics',
+    ],
   },
   {
     year: '2024',
-    title: 'Class XII',
+    title: 'Class XII (CBSE – Math, CS, Physics, Chemistry)',
     institution: 'Kendriya Vidyalaya, Embassy of India',
     location: 'Kathmandu, Nepal',
-  },
-  {
-    year: '2022',
-    title: 'Class X',
-    institution: 'Kendriya Vidyalaya No.3',
-    location: 'Bhopal',
   },
 ];
 
 const skills = [
-  'Security Engineering',
-  'AI Safety & Red-Teaming', 
-  'Systems Optimization',
-  'Threat Modeling',
-  'Agent Orchestration',
-  'Data Analytics',
+  'Breach & Attack Sim',
+  'AI Safety & RL Agents',
+  'Static Program Analysis',
+  'Combinatorial OR',
+  'Kubernetes & Telemetry',
+  'Computer Vision',
 ];
 
 const AboutSection = () => {
@@ -69,6 +80,23 @@ const AboutSection = () => {
                       <MapPin className="w-3 h-3" />
                       {item.location}
                     </div>
+                    {item.coursework && (
+                      <div className="mt-4 pt-3 border-t border-primary/10">
+                        <p className="font-mono text-[11px] text-secondary mb-2">
+                          // Relevant Coursework
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {item.coursework.map((course) => (
+                            <span
+                              key={course}
+                              className="px-2 py-0.5 text-[11px] font-mono bg-background/70 border border-primary/20 rounded text-primary/80"
+                            >
+                              {course}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
@@ -112,12 +140,16 @@ const AboutSection = () => {
                   <span className="text-accent">"Kushagra Singh Kushwah"</span>,
                 </p>
                 <p>
-                  <span className="text-secondary">focus:</span>{' '}
-                  <span className="text-accent">"Security & AI Agents"</span>,
+                  <span className="text-secondary">education:</span>{' '}
+                  <span className="text-accent">"B.Tech CSE @ VNIT Nagpur ('28)"</span>,
                 </p>
                 <p>
-                  <span className="text-secondary">status:</span>{' '}
-                  <span className="text-accent">"Building the future"</span>
+                  <span className="text-secondary">focus:</span>{' '}
+                  <span className="text-accent">"Security, AI Agents &amp; Optimization"</span>,
+                </p>
+                <p>
+                  <span className="text-secondary">research:</span>{' '}
+                  <span className="text-accent">"IITB Trust Lab · Prof. Uday Khedker · SoCTA '26"</span>
                 </p>
               </div>
               <div className="font-mono text-sm text-muted-foreground mt-4">{'};'}</div>

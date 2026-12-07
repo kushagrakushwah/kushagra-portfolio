@@ -4,11 +4,26 @@ import TypingEffect from './TypingEffect';
 import GlitchText from './GlitchText';
 import profilePhoto from '@/assets/kushagra-photo.jpg';
 
+const PARTICLES = Array.from({ length: 20 }, (_, i) => ({
+  left: `${(i * 37 + 11) % 97}%`,
+  top: `${(i * 53 + 7) % 94}%`,
+  delay: `${((i * 7) % 30) / 10}s`,
+  duration: `${3 + ((i * 11) % 20) / 10}s`,
+}));
+
+const IMPACT_STATS = [
+  { value: '52,000+', label: 'Meta OpenEnv Finalist', accent: 'text-primary' },
+  { value: 'Top 15%', label: "Springer SoCTA '26 Oral", accent: 'text-secondary' },
+  { value: 'IIT Bombay', label: 'Trust Lab & CSE Research', accent: 'text-accent' },
+  { value: '-60.4%', label: 'OR-Tools Fleet Cost Cut', accent: 'text-primary' },
+];
+
 const HeroSection = () => {
   const roles = [
-    'Security Engineer',
-    'AI Agent Developer', 
-    'Full Stack Developer'
+    'Security & AI Systems Engineer',
+    'Undergraduate Researcher @ IITB',
+    'LLM Red-Teaming & RL Developer',
+    'Springer SoCTA 2026 Oral Author',
   ];
 
   // 1. Function to handle smooth scrolling to sections
@@ -27,28 +42,28 @@ const HeroSection = () => {
     // Create a temporary link to trigger download
     const link = document.createElement('a');
     link.href = resumeUrl;
-    link.download = 'Kushagra_Resume.pdf'; // The name the user will see when downloading
+    link.download = 'Kushagra_Singh_Kushwah_Resume.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center grid-bg overflow-hidden pt-20 lg:pt-20">
+    <section id="home" className="relative min-h-screen flex items-center justify-center grid-bg overflow-hidden pt-24 pb-12">
       {/* Animated grid overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/50 to-background pointer-events-none" />
       
       {/* Floating particles effect */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(20)].map((_, i) => (
+        {PARTICLES.map((particle, i) => (
           <div
             key={i}
             className="absolute w-1 h-1 bg-primary/30 rounded-full animate-float"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 3}s`,
-              animationDuration: `${3 + Math.random() * 2}s`,
+              left: particle.left,
+              top: particle.top,
+              animationDelay: particle.delay,
+              animationDuration: particle.duration,
             }}
           />
         ))}
@@ -76,10 +91,10 @@ const HeroSection = () => {
               </div>
               
               <div className="absolute -right-4 top-1/4 px-2 py-1 bg-card/80 border border-primary/30 rounded text-xs font-mono text-primary backdrop-blur-sm z-50">
-                &lt;dev/&gt;
+                &lt;sec/ai/&gt;
               </div>
               <div className="absolute -left-4 bottom-1/4 px-2 py-1 bg-card/80 border border-secondary/30 rounded text-xs font-mono text-secondary backdrop-blur-sm z-50">
-                B.Tech CS
+                B.Tech CSE
               </div>
             </div>
 
@@ -108,12 +123,13 @@ const HeroSection = () => {
                 <TypingEffect texts={roles} />
               </div>
 
-              <p className="font-body text-muted-foreground text-base md:text-lg max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed">
-                Security Engineering Intern at IIT Bombay with experience in{' '}
-                <span className="text-primary">Breach & Attack Simulation</span> and{' '}
-                <span className="text-primary">LLM Agent Orchestration</span>. Currently working on{' '}
-                <span className="text-secondary">Red-Teaming</span> and{' '}
-                <span className="text-accent">Systems Optimization</span> using ML-assisted methods.
+              <p className="font-body text-muted-foreground text-base md:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                B.Tech CSE at <span className="text-primary">VNIT Nagpur</span> &amp; Security Engineering Intern at{' '}
+                <span className="text-primary">IITB Trust Lab</span>. Building{' '}
+                <span className="text-secondary">Breach &amp; Attack Simulation</span> platforms,{' '}
+                <span className="text-secondary">LLM Red-Teaming RL agents</span> (Meta OpenEnv Grand Finalist),
+                static analysis tooling at <span className="text-accent">IIT Bombay</span>, and{' '}
+                <span className="text-accent">Springer-published</span> OR-Tools optimization research.
               </p>
 
               {/* CTA Buttons - NOW FUNCTIONAL */}
@@ -141,12 +157,29 @@ const HeroSection = () => {
                   View_Projects
                 </Button>
               </div>
+
+              {/* Impact Metrics Strip */}
+              <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto lg:mx-0">
+                {IMPACT_STATS.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="bg-card/60 border border-primary/20 rounded-lg px-3 py-2.5 text-left hover:border-primary/50 transition-colors"
+                  >
+                    <div className={`font-display text-base md:text-lg font-semibold ${stat.accent}`}>
+                      {stat.value}
+                    </div>
+                    <div className="font-mono text-[11px] text-muted-foreground leading-tight mt-0.5">
+                      {stat.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
         {/* 3. Scroll Indicator Arrow */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce cursor-pointer">
+        <div className="mt-10 flex justify-center animate-bounce cursor-pointer">
           <div 
             onClick={() => scrollToSection('about')}
             className="text-primary/50 hover:text-primary transition-colors p-2"

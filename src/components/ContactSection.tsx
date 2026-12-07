@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Phone, Mail, MapPin, Github, Linkedin, Send } from 'lucide-react';
+import { Phone, Mail, MapPin, Github, Linkedin, Send, Copy, Check, FileText } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import { Button } from './ui/button';
 import { toast } from 'sonner';
@@ -47,6 +47,18 @@ const ContactSection = () => {
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('kushagrasinghkushwah46@gmail.com');
+      setCopiedEmail(true);
+      toast.success('Email copied to clipboard!');
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      toast.error('Unable to copy email automatically.');
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -82,9 +94,9 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-20 relative">
+    <section id="contact" className="py-20 relative bg-card/20">
       <div className="container mx-auto px-4">
-        <SectionHeader number="06" title="Initiate_Connection" />
+        <SectionHeader number="08" title="Initiate_Connection" />
         
         <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
           {/* Contact Info */}
@@ -102,14 +114,14 @@ const ContactSection = () => {
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:shadow-neon-sm transition-shadow">
                     <item.icon className="w-5 h-5 text-primary" />
                   </div>
-                  <div>
+                  <div className="flex-1 min-w-0">
                     <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
                       {item.label}
                     </p>
                     {item.href ? (
                       <a
                         href={item.href}
-                        className="font-body text-primary hover:text-secondary transition-colors"
+                        className="font-body text-primary hover:text-secondary transition-colors break-all"
                       >
                         {item.value}
                       </a>
@@ -117,6 +129,16 @@ const ContactSection = () => {
                       <p className="font-body text-primary">{item.value}</p>
                     )}
                   </div>
+                  {item.label === 'Email' && (
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      aria-label="Copy email address"
+                      className="p-2 rounded border border-primary/20 text-muted-foreground hover:text-primary hover:border-primary/60 transition-colors shrink-0"
+                    >
+                      {copiedEmail ? <Check className="w-4 h-4 text-accent" /> : <Copy className="w-4 h-4" />}
+                    </button>
+                  )}
                 </div>
               ))}
             </div>
@@ -124,9 +146,9 @@ const ContactSection = () => {
             {/* Social Links */}
             <div>
               <h4 className="font-mono text-sm text-muted-foreground mb-4">
-                // Social_Links
+                // Social_Links &amp; CV
               </h4>
-              <div className="flex gap-4">
+              <div className="flex flex-wrap items-center gap-4">
                 {socialLinks.map((social) => (
                   <a
                     key={social.label}
@@ -139,6 +161,14 @@ const ContactSection = () => {
                     <social.icon className="w-5 h-5" />
                   </a>
                 ))}
+                <a
+                  href="/resume.pdf"
+                  download="Kushagra_Singh_Kushwah_Resume.pdf"
+                  className="h-12 px-4 rounded-lg border border-primary/30 flex items-center gap-2 font-mono text-xs text-primary hover:bg-primary hover:text-primary-foreground hover:shadow-neon transition-all duration-300"
+                >
+                  <FileText className="w-4 h-4" />
+                  Resume_PDF
+                </a>
               </div>
             </div>
           </div>

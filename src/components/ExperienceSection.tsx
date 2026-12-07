@@ -5,23 +5,28 @@ const ExperienceSection = () => {
   const workHistory = [
     {
       role: "Security Engineering Intern",
-      company: "IITB Trust Lab, IIT Bombay",
+      company: "IITB Trust Lab, Indian Institute of Technology Bombay",
       location: "Mumbai, Maharashtra",
       duration: "May 2026 – July 2026",
+      refCode: "Summer of Code · Ref. ACR-TR-26-122",
       achievements: [
-        "Engineered SecureForge, a containerized Breach & Attack Simulation platform using FastAPI, Next.js 14, and Kubernetes.",
-        "Implemented MITRE ATT&CK ID mapping per finding and SOC coverage scoring; integrated ELK Stack telemetry."
+        "Architected and deployed SecureForge, a containerized Breach & Attack Simulation (BAS) platform built with FastAPI, Next.js 14, Docker, and Kubernetes for automated validation of enterprise security detection controls.",
+        "Orchestrated modular attack simulation workflows supporting parallel execution and isolated real-time WebSocket event streams per run across configurable target environments.",
+        "Implemented automated MITRE ATT&CK technique/ID mapping per finding alongside quantitative SOC coverage scoring to expose detection blind spots.",
+        "Integrated ELK Stack telemetry pipelines with Nmap-based automated subnet discovery across configurable port ranges, service discovery flags, and scan timing profiles."
       ],
       deployed: null
     },
     {
-      role: "Undergraduate Researcher",
-      company: "IIT Bombay – Prof. Uday Khedker",
+      role: "Undergraduate Researcher – Points-To Analysis & Data Flow Frameworks",
+      company: "IIT Bombay – Prof. Uday Khedker (Dept. of CSE)",
       location: "Remote / VNIT Nagpur",
       duration: "March 2026 – Present",
+      refCode: null,
       achievements: [
-        "Collaborating on unpublished points-to analysis research; implementing novel PTA variants on a private codebase.",
-        "Validated four analyses (Andersen's, Steensgaard's, FS-PTA, LFCPA) on PTA-Viz."
+        "Collaborating with Prof. Uday Khedker (IIT Bombay) and Prof. Swati Jaiswal (VNIT Nagpur) on unpublished static program analysis research, implementing novel Points-To Analysis (PTA) variants on a private codebase targeting conference publication.",
+        "Validated four foundational pointer analyses (Andersen's, Steensgaard's, FS-PTA, and LFCPA) on the PTA-Viz interactive program analysis visualizer.",
+        "Studying bit-vector data flow frameworks and lattice-based fixed-point formulations to extend PTA-Viz with new intraprocedural and interprocedural analysis passes."
       ],
       deployed: null
     },
@@ -30,9 +35,11 @@ const ExperienceSection = () => {
       company: "Aarush GOC",
       location: "Nagpur, Maharashtra",
       duration: "May 2025 – June 2025",
+      refCode: null,
       achievements: [
-        "Engineered an AI chatbot using Python Deep Learning and Laravel MVC, automating 500+ daily queries.",
-        "Architected a PHP/MySQL employee portal eliminating 20+ hours of manual entry weekly at 99.9% uptime."
+        "Engineered an AI-driven customer support chatbot integrating a Python Deep Learning backend with a Laravel MVC frontend, automating 500+ daily queries and cutting resolution time by 40%.",
+        "Architected a PHP/MySQL employee verification and operations portal, streamlining onboarding workflows and eliminating 20+ hours of manual data entry weekly.",
+        "Collaborated using Git version control and optimized backend SQL queries to maintain 99.9% operational uptime."
       ],
       deployed: null
     }
@@ -97,6 +104,11 @@ const ExperienceSection = () => {
                             <Calendar className="w-4 h-4" />
                             "{job.duration}"
                           </span>
+                          {job.refCode && (
+                            <span className="text-xs px-2 py-0.5 rounded bg-primary/10 border border-primary/30 text-primary">
+                              {job.refCode}
+                            </span>
+                          )}
                         </div>
                         
                         {/* Achievements */}
