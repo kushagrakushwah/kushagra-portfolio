@@ -3,21 +3,27 @@ import SectionHeader from './SectionHeader';
 
 const services = [
   {
+    step: '01',
     icon: ShieldAlert,
+    iconStyle: 'text-accent',
     title: 'Breach & Attack Simulation',
     description:
       'Self-hosted BAS platforms with modular attack orchestration, parallel WebSocket event streams, MITRE ATT&CK coverage scoring, and ELK + Nmap telemetry.',
     techs: ['FastAPI', 'Kubernetes (HPA)', 'ELK Stack', 'Nmap', 'MITRE ATT&CK'],
   },
   {
+    step: '02',
     icon: Bot,
+    iconStyle: 'text-primary',
     title: 'AI Agents & RL Red-Teaming',
     description:
       'Partially observable red-teaming environments, SFT + GRPO reward shaping for Qwen2.5-7B tool-calling agents, and low-latency OpenCV/MediaPipe safety pipelines.',
     techs: ['Qwen2.5-7B', 'GRPO / RL', 'HuggingFace', 'Pydantic', 'OpenCV'],
   },
   {
+    step: '03',
     icon: Route,
+    iconStyle: 'text-success',
     title: 'Optimization & Program Analysis',
     description:
       'Real-road OSRM + CP-SAT / Guided Local Search fleet optimization alongside static points-to analysis (Andersen’s, Steensgaard’s, FS-PTA, LFCPA) & data-flow frameworks.',
@@ -27,52 +33,47 @@ const services = [
 
 const ServicesSection = () => {
   return (
-    <section id="services" className="py-20 relative bg-card/20">
-      <div className="container mx-auto px-4">
-        <SectionHeader number="06" title="Capabilities" />
+    <section id="services" className="py-24 relative bg-secondary/20">
+      <div className="container mx-auto px-6">
+        <SectionHeader
+          badge="Core Capabilities"
+          title="Simple. Secure."
+          highlight="Scalable."
+          subtitle="Architectural focus areas bridging offensive security validation, reinforcement-learned agents, and mathematical systems optimization."
+        />
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {services.map((service, index) => (
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {services.map((service) => (
             <div
               key={service.title}
-              className="group relative bg-card border border-primary/20 rounded-lg p-6 hover:border-secondary hover:-translate-y-2 transition-all duration-300"
-              style={{ animationDelay: `${index * 150}ms` }}
+              className="group glass-card rounded-2xl p-7 hover:border-accent/40 hover:-translate-y-1 transition-all duration-300 flex flex-col"
             >
-              {/* Glow effect on hover */}
-              <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-primary/5 to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-              {/* Corner accent */}
-              <div className="absolute top-0 right-0 w-16 h-16 overflow-hidden">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-secondary/20 to-transparent rotate-45 translate-x-12 -translate-y-12 group-hover:translate-x-8 group-hover:-translate-y-8 transition-transform duration-300" />
+              <div className="flex items-center justify-between mb-6">
+                <div className="w-16 h-16 rounded-2xl bg-secondary border border-border/70 flex items-center justify-center relative">
+                  <service.icon className={`w-7 h-7 ${service.iconStyle}`} />
+                  <span className="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full bg-accent text-accent-foreground font-heading text-xs font-bold flex items-center justify-center shadow-sm">
+                    {service.step}
+                  </span>
+                </div>
               </div>
 
-              <div className="relative z-10">
-                {/* Icon */}
-                <div className="w-14 h-14 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center mb-6 group-hover:shadow-neon-sm group-hover:border-primary transition-all duration-300">
-                  <service.icon className="w-7 h-7 text-primary" />
-                </div>
+              <h3 className="font-heading text-xl font-bold text-foreground mb-3 group-hover:text-accent transition-colors">
+                {service.title}
+              </h3>
 
-                {/* Title */}
-                <h3 className="font-display text-xl text-primary mb-3 group-hover:text-secondary transition-colors">
-                  {service.title}
-                </h3>
+              <p className="font-body text-sm md:text-base text-muted-foreground mb-6 leading-relaxed flex-1">
+                {service.description}
+              </p>
 
-                {/* Description */}
-                <p className="font-body text-muted-foreground mb-6 leading-relaxed">
-                  {service.description}
-                </p>
-
-                {/* Tech tags */}
-                <div className="flex flex-wrap gap-2">
-                  {service.techs.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-1 text-xs font-mono bg-background border border-primary/20 rounded text-primary/70 group-hover:border-secondary/50 group-hover:text-secondary transition-colors"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+              <div className="flex flex-wrap gap-2">
+                {service.techs.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 text-xs font-medium bg-secondary/70 border border-border/60 rounded-full text-muted-foreground"
+                  >
+                    {tech}
+                  </span>
+                ))}
               </div>
             </div>
           ))}

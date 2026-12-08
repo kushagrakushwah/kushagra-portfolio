@@ -35,9 +35,6 @@ const Index = () => {
       </Helmet>
 
       <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-        {/* Scanlines overlay */}
-        <div className="fixed inset-0 pointer-events-none z-50 scanlines opacity-30" />
-
         <Navbar />
 
         <main>

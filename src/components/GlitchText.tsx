@@ -7,14 +7,7 @@ interface GlitchTextProps {
 }
 
 const GlitchText = ({ text, className, as: Component = 'span' }: GlitchTextProps) => {
-  return (
-    <Component 
-      className={cn("glitch relative inline-block", className)}
-      data-text={text}
-    >
-      {text}
-    </Component>
-  );
+  return <Component className={cn('relative inline-block', className)}>{text}</Component>;
 };
 
 export default GlitchText;

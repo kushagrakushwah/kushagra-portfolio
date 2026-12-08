@@ -26,7 +26,7 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    name: 'Web_&_APIs',
+    name: 'Web & APIs',
     skills: [
       { name: 'FastAPI & Pydantic', tier: 'CORE', fill: 94 },
       { name: 'Next.js 14 & React / Vite', tier: 'PRODUCTION', fill: 88 },
@@ -36,7 +36,7 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    name: 'Security_&_AI',
+    name: 'Security & AI',
     skills: [
       { name: 'BAS / Red-Teaming & MITRE ATT&CK', tier: 'CORE', fill: 94 },
       { name: 'LLM Agents & GRPO / RL', tier: 'RESEARCH', fill: 90 },
@@ -45,7 +45,7 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    name: 'Data_ML_&_OR',
+    name: 'Data, ML & OR',
     skills: [
       { name: 'Google OR-Tools (CP-SAT) & OSRM', tier: 'RESEARCH', fill: 95 },
       { name: 'Pandas & NumPy', tier: 'CORE', fill: 92 },
@@ -74,30 +74,36 @@ const skillCategories: SkillCategory[] = [
 ];
 
 const tierStyle: Record<SkillTier, string> = {
-  CORE: 'text-primary border-primary/40 bg-primary/10',
-  PRODUCTION: 'text-secondary border-secondary/40 bg-secondary/10',
-  RESEARCH: 'text-accent border-accent/40 bg-accent/10',
-  ACADEMIC: 'text-primary/90 border-primary/30 bg-primary/5',
+  CORE: 'text-accent border-accent/30 bg-accent/10',
+  PRODUCTION: 'text-primary border-primary/30 bg-primary/10',
+  RESEARCH: 'text-success border-success/30 bg-success/10',
+  ACADEMIC: 'text-foreground border-border bg-secondary',
 };
 
 const SkillsSection = () => {
   const [activeCategory, setActiveCategory] = useState(0);
 
   return (
-    <section id="skills" className="py-20 relative">
-      <div className="container mx-auto px-4">
-        <SectionHeader number="07" title="Tech_Stack" />
+    <section id="skills" className="py-24 relative">
+      <div className="container mx-auto px-6">
+        <SectionHeader
+          badge="Technical Stack"
+          title="Skills &"
+          highlight="Tooling"
+          subtitle="Core programming languages, security telemetry frameworks, machine learning libraries, and optimization engines."
+        />
 
         {/* Category tabs */}
-        <div className="flex flex-wrap gap-2 mb-12 justify-center">
+        <div className="flex flex-wrap gap-2.5 mb-10 justify-center">
           {skillCategories.map((category, index) => (
             <button
               key={category.name}
+              type="button"
               onClick={() => setActiveCategory(index)}
-              className={`px-5 py-2 font-mono text-xs md:text-sm rounded border transition-all duration-300 ${
+              className={`px-5 py-2 font-heading text-xs sm:text-sm font-medium rounded-full border transition-all duration-300 ${
                 activeCategory === index
-                  ? 'bg-primary text-primary-foreground border-primary shadow-neon-sm'
-                  : 'bg-transparent text-muted-foreground border-primary/30 hover:border-primary hover:text-primary'
+                  ? 'bg-accent text-accent-foreground border-accent shadow-saffron'
+                  : 'bg-card/60 text-muted-foreground border-border/70 hover:border-accent/50 hover:text-foreground'
               }`}
             >
               {category.name}
@@ -107,62 +113,38 @@ const SkillsSection = () => {
 
         {/* Skills display */}
         <div className="max-w-3xl mx-auto">
-          <div className="bg-card/50 border border-primary/20 rounded-lg p-6 md:p-8">
-            {/* Terminal header */}
-            <div className="flex items-center gap-2 mb-6 pb-4 border-b border-primary/20">
-              <span className="font-mono text-sm text-muted-foreground">
-                <span className="text-accent">$</span> analyze --skills{' '}
-                {skillCategories[activeCategory].name.toLowerCase()}
+          <div className="glass-card rounded-2xl p-6 md:p-8">
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-border/60">
+              <span className="font-heading font-semibold text-foreground">
+                {skillCategories[activeCategory].name}
+              </span>
+              <span className="text-xs font-medium text-muted-foreground">
+                {skillCategories[activeCategory].skills.length} competencies
               </span>
             </div>
 
-            {/* Skills grid */}
             <div className="space-y-6">
-              {skillCategories[activeCategory].skills.map((skill, index) => (
-                <div key={skill.name} className="group">
+              {skillCategories[activeCategory].skills.map((skill) => (
+                <div key={skill.name}>
                   <div className="flex justify-between items-center gap-3 mb-2">
-                    <span className="font-mono text-sm md:text-base text-primary">
+                    <span className="font-heading text-sm md:text-base font-medium text-foreground">
                       {skill.name}
                     </span>
                     <span
-                      className={`font-mono text-[11px] px-2 py-0.5 rounded border ${tierStyle[skill.tier]}`}
+                      className={`text-[11px] font-heading font-semibold px-2.5 py-0.5 rounded-full border ${tierStyle[skill.tier]}`}
                     >
                       {skill.tier}
                     </span>
                   </div>
 
-                  {/* Power gauge */}
-                  <div className="relative h-2.5 bg-muted rounded-full overflow-hidden">
-                    <div className="absolute inset-0 flex">
-                      {[...Array(10)].map((_, i) => (
-                        <div
-                          key={i}
-                          className="flex-1 border-r border-background/30 last:border-r-0"
-                        />
-                      ))}
-                    </div>
-
+                  <div className="relative h-2 bg-secondary rounded-full overflow-hidden">
                     <div
-                      className="absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-secondary rounded-full transition-all duration-1000 ease-out group-hover:shadow-neon-sm"
-                      style={{
-                        width: `${skill.fill}%`,
-                        animationDelay: `${index * 100}ms`,
-                      }}
-                    >
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer" />
-                    </div>
+                      className="absolute inset-y-0 left-0 bg-gradient-to-r from-accent via-[#ffb347] to-primary rounded-full transition-all duration-700 ease-out"
+                      style={{ width: `${skill.fill}%` }}
+                    />
                   </div>
                 </div>
               ))}
-            </div>
-
-            {/* Summary */}
-            <div className="mt-8 pt-4 border-t border-primary/20">
-              <div className="font-mono text-xs text-muted-foreground">
-                <span className="text-accent">&gt;</span> Analysis complete.{' '}
-                {skillCategories[activeCategory].skills.length} modules active in{' '}
-                {skillCategories[activeCategory].name}.
-              </div>
             </div>
           </div>
         </div>

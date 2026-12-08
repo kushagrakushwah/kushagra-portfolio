@@ -20,16 +20,19 @@ const paperMetrics = [
     value: '384 × 384',
     label: 'Real-Road OSRM Matrix',
     detail: '147,456 road pairs across 378 VCCs & 6 depots; eliminates 30–50% Euclidean error',
+    color: 'text-primary',
   },
   {
     value: '99.81%',
     label: 'Milk Volume Recovery',
     detail: '83,981 L served via 52 mixed vehicles using OR-Tools GLS (P = 100,000)',
+    color: 'text-success',
   },
   {
     value: '-60.4%',
     label: 'Daily Operating Cost',
     detail: 'Rs. 4,77,214.77/day vs. Rs. 12,01,117.13 heavy tankers (-31.4% vs. medium)',
+    color: 'text-accent',
   },
 ];
 
@@ -63,49 +66,56 @@ const PublicationsSection = () => {
   };
 
   return (
-    <section id="publications" className="py-20 relative">
-      <div className="container mx-auto px-4">
-        <SectionHeader number="03" title="Publications" />
+    <section id="publications" className="py-24 relative">
+      <div className="container mx-auto px-6">
+        <SectionHeader
+          badge="Peer-Reviewed & Ongoing Research"
+          title="Research &"
+          highlight="Publications"
+          subtitle="Published combinatorial logistics research alongside ongoing static program analysis work with IIT Bombay."
+        />
 
         <div className="max-w-5xl mx-auto space-y-6">
           {/* Primary Springer SoCTA 2026 Card */}
-          <article className="relative bg-card border border-primary/30 rounded-lg overflow-hidden shadow-neon-sm hover:border-secondary/60 transition-all duration-300">
+          <article className="glass-card gradient-border rounded-2xl overflow-hidden">
             {/* Top Status Strip */}
-            <div className="bg-muted/50 px-6 py-3 border-b border-primary/20 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-accent/15 text-accent border border-accent/30">
+            <div className="bg-secondary/50 px-6 py-4 border-b border-border/60 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/15 text-success border border-success/30">
                   <Award className="w-3.5 h-3.5" />
                   Oral Presentation · Top 15% of 732
                 </span>
-                <span className="px-2.5 py-1 rounded bg-primary/10 text-primary border border-primary/30">
+                <span className="px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/30">
                   Springer LNNS · Scopus-Indexed
                 </span>
-                <span className="px-2.5 py-1 rounded bg-secondary/10 text-secondary border border-secondary/30">
+                <span className="px-3 py-1 rounded-full bg-accent/15 text-accent border border-accent/30">
                   Accepted (To Appear)
                 </span>
               </div>
-              <span className="font-mono text-xs text-muted-foreground">
+              <span className="text-xs font-medium text-muted-foreground">
                 Paper ID: 216 · Acceptance: 20.49%
               </span>
             </div>
 
             <div className="p-6 md:p-8">
               {/* Title */}
-              <div className="flex items-start gap-3 mb-4">
-                <BookOpen className="w-6 h-6 text-primary shrink-0 mt-1" />
-                <h3 className="font-display text-xl md:text-2xl text-primary leading-snug">
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                  <BookOpen className="w-5 h-5" />
+                </div>
+                <h3 className="font-heading text-xl md:text-2xl font-bold text-foreground leading-snug">
                   A Heterogeneous Fleet Approach to the Capacitated Multi-Depot Vehicle Routing Problem with Time Windows for Indian Cooperative Dairy
                 </h3>
               </div>
 
               {/* Authors & Venue */}
-              <div className="space-y-2 mb-6 pl-0 md:pl-9">
+              <div className="space-y-2 mb-6 pl-0 md:pl-15">
                 <p className="font-body text-sm md:text-base text-muted-foreground">
-                  Raj Patil*, <span className="text-primary font-semibold">Kushagra Kushwah*</span>{' '}
-                  <span className="text-xs font-mono text-accent">(equal contribution)</span>, Anshul Agarwal, Manish Kurhekar{' '}
+                  Raj Patil*, <span className="text-foreground font-semibold">Kushagra Kushwah*</span>{' '}
+                  <span className="text-xs font-medium text-accent">(equal contribution)</span>, Anshul Agarwal, Manish Kurhekar{' '}
                   <span className="text-muted-foreground/80">— Dept. of CSE, VNIT Nagpur</span>
                 </p>
-                <p className="font-mono text-xs md:text-sm text-secondary">
+                <p className="text-xs md:text-sm font-medium text-primary">
                   11th International Conference on Soft Computing: Theories and Applications (SoCTA 2026), SVNIT Surat (Dec 4–5, 2026) · Lecture Notes in Networks and Systems (LNNS), Springer Nature
                 </p>
               </div>
@@ -115,10 +125,14 @@ const PublicationsSection = () => {
                 {paperMetrics.map((metric) => (
                   <div
                     key={metric.label}
-                    className="bg-background/60 border border-primary/20 rounded-lg p-4 hover:border-primary/50 transition-colors"
+                    className="bg-secondary/40 border border-border/60 rounded-2xl p-4 hover:border-primary/40 transition-colors"
                   >
-                    <div className="font-display text-xl text-accent mb-1">{metric.value}</div>
-                    <div className="font-mono text-xs text-primary mb-1.5">{metric.label}</div>
+                    <div className={`font-heading text-2xl font-bold mb-1 ${metric.color}`}>
+                      {metric.value}
+                    </div>
+                    <div className="font-heading text-sm font-semibold text-foreground mb-1">
+                      {metric.label}
+                    </div>
                     <p className="font-body text-xs text-muted-foreground leading-relaxed">
                       {metric.detail}
                     </p>
@@ -127,10 +141,12 @@ const PublicationsSection = () => {
               </div>
 
               {/* Key Technical Contributions */}
-              <div className="space-y-3 mb-6 bg-background/40 border border-primary/10 rounded-lg p-4 md:p-5">
+              <div className="space-y-3 mb-6 bg-background/50 border border-border/60 rounded-2xl p-5">
                 {paperContributions.map((item) => (
                   <div key={item.heading} className="font-body text-sm text-muted-foreground leading-relaxed">
-                    <span className="font-mono text-xs text-secondary mr-2">[{item.heading}]</span>
+                    <span className="font-heading text-xs font-semibold text-accent mr-2">
+                      {item.heading}:
+                    </span>
                     {item.body}
                   </div>
                 ))}
@@ -143,37 +159,39 @@ const PublicationsSection = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Button variant="neon" size="sm">
+                  <Button variant="default" size="sm">
                     <Github className="w-4 h-4" />
-                    Source_Code
+                    Source Code
                   </Button>
                 </a>
 
-                <Button variant="secondary" size="sm" onClick={handleCopyBibtex}>
-                  {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                  {copied ? 'BibTeX_Copied' : 'Copy_BibTeX'}
+                <Button variant="outline" size="sm" onClick={handleCopyBibtex}>
+                  {copied ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4" />}
+                  {copied ? 'BibTeX Copied' : 'Copy BibTeX'}
                 </Button>
               </div>
             </div>
           </article>
 
           {/* Active Research Track */}
-          <div className="bg-card/60 border border-primary/20 rounded-lg p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-primary/40 transition-colors">
+          <div className="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-primary/40 transition-colors">
             <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-lg bg-secondary/10 border border-secondary/30 flex items-center justify-center shrink-0">
-                <FlaskConical className="w-5 h-5 text-secondary" />
+              <div className="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center shrink-0">
+                <FlaskConical className="w-6 h-6" />
               </div>
               <div>
-                <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <span className="font-mono text-xs text-accent">// Active Research Track</span>
-                  <span className="px-2 py-0.5 text-[11px] font-mono rounded bg-secondary/10 text-secondary border border-secondary/20">
+                <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Active Research Track
+                  </span>
+                  <span className="px-2.5 py-0.5 text-xs font-medium rounded-full bg-primary/15 text-primary border border-primary/25">
                     Targeting Conference Publication
                   </span>
                 </div>
-                <h4 className="font-display text-base md:text-lg text-primary">
+                <h4 className="font-heading font-bold text-base md:text-lg text-foreground">
                   Novel Points-To Analysis &amp; Bit-Vector Data Flow Frameworks
                 </h4>
-                <p className="font-body text-sm text-muted-foreground mt-1">
+                <p className="font-body text-sm text-muted-foreground mt-1 leading-relaxed">
                   With Prof. Uday Khedker (IIT Bombay) &amp; Prof. Swati Jaiswal (VNIT Nagpur) — implementing unpublished PTA variants and extending PTA-Viz (Andersen&apos;s, Steensgaard&apos;s, FS-PTA, LFCPA) with lattice-based fixed-point passes.
                 </p>
               </div>

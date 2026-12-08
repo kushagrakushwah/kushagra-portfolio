@@ -8,25 +8,27 @@ import emailjs from '@emailjs/browser';
 const contactInfo = [
   {
     icon: Phone,
+    iconStyle: 'bg-accent/10 text-accent',
     label: 'Phone',
     value: '+91 8109703612',
     href: 'tel:+918109703612',
   },
   {
     icon: Mail,
+    iconStyle: 'bg-primary/10 text-primary',
     label: 'Email',
     value: 'kushagrasinghkushwah46@gmail.com',
     href: 'mailto:kushagrasinghkushwah46@gmail.com',
   },
   {
     icon: MapPin,
+    iconStyle: 'bg-success/10 text-success',
     label: 'Location',
     value: 'Nagpur, Maharashtra',
     href: null,
   },
 ];
 
-// UPDATED SOCIAL LINKS
 const socialLinks = [
   {
     icon: Github,
@@ -74,16 +76,15 @@ const ContactSection = () => {
       message: formData.message,
     };
 
-    emailjs.send(serviceId, templateId, templateParams, publicKey)
-      .then((response) => {
-        console.log('SUCCESS!', response.status, response.text);
+    emailjs
+      .send(serviceId, templateId, templateParams, publicKey)
+      .then(() => {
         toast.success('Message sent successfully!', {
-          description: 'I\'ll get back to you soon.',
+          description: "I'll get back to you soon.",
         });
         setFormData({ name: '', email: '', message: '' });
       })
-      .catch((err) => {
-        console.log('FAILED...', err);
+      .catch(() => {
         toast.error('Failed to send message.', {
           description: 'Please try again later or contact me directly via email.',
         });
@@ -94,148 +95,159 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-20 relative bg-card/20">
-      <div className="container mx-auto px-4">
-        <SectionHeader number="08" title="Initiate_Connection" />
-        
-        <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-          {/* Contact Info */}
-          <div>
-            <h3 className="font-display text-xl text-primary mb-6">
-              Contact Information
-            </h3>
-            
-            <div className="space-y-4 mb-8">
-              {contactInfo.map((item) => (
-                <div
-                  key={item.label}
-                  className="group flex items-center gap-4 p-4 bg-card/50 border border-primary/20 rounded-lg hover:border-primary/50 transition-all duration-300"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:shadow-neon-sm transition-shadow">
-                    <item.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
-                      {item.label}
-                    </p>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="font-body text-primary hover:text-secondary transition-colors break-all"
+    <section id="contact" className="py-24 relative bg-secondary/20">
+      <div className="container mx-auto px-6">
+        <SectionHeader
+          badge="Get in Touch"
+          title="Let's Build"
+          highlight="Together"
+          subtitle="Open to research collaborations, security engineering internships, and AI systems discussions."
+        />
+
+        <div className="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          {/* Contact Info Card */}
+          <div className="glass-card rounded-2xl p-6 md:p-8 flex flex-col justify-between">
+            <div>
+              <h3 className="font-heading text-2xl font-bold text-foreground mb-6">
+                Contact Information
+              </h3>
+
+              <div className="space-y-4 mb-8">
+                {contactInfo.map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex items-center gap-4 p-4 bg-background/60 border border-border/60 rounded-xl hover:border-primary/40 transition-colors"
+                  >
+                    <div
+                      className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${item.iconStyle}`}
+                    >
+                      <item.icon className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                        {item.label}
+                      </p>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          className="font-body text-sm text-foreground hover:text-accent transition-colors break-words"
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        <p className="font-body text-sm md:text-base text-foreground">
+                          {item.value}
+                        </p>
+                      )}
+                    </div>
+                    {item.label === 'Email' && (
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        aria-label="Copy email address"
+                        className="p-2 rounded-lg border border-border/70 text-muted-foreground hover:text-accent hover:border-accent/50 transition-colors shrink-0"
                       >
-                        {item.value}
-                      </a>
-                    ) : (
-                      <p className="font-body text-primary">{item.value}</p>
+                        {copiedEmail ? (
+                          <Check className="w-4 h-4 text-success" />
+                        ) : (
+                          <Copy className="w-4 h-4" />
+                        )}
+                      </button>
                     )}
                   </div>
-                  {item.label === 'Email' && (
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      aria-label="Copy email address"
-                      className="p-2 rounded border border-primary/20 text-muted-foreground hover:text-primary hover:border-primary/60 transition-colors shrink-0"
-                    >
-                      {copiedEmail ? <Check className="w-4 h-4 text-accent" /> : <Copy className="w-4 h-4" />}
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
-            
-            {/* Social Links */}
-            <div>
-              <h4 className="font-mono text-sm text-muted-foreground mb-4">
-                // Social_Links &amp; CV
-              </h4>
-              <div className="flex flex-wrap items-center gap-4">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 rounded-lg border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground hover:shadow-neon transition-all duration-300"
-                    aria-label={social.label}
-                  >
-                    <social.icon className="w-5 h-5" />
-                  </a>
                 ))}
-                <a
-                  href="/resume.pdf"
-                  download="Kushagra_Singh_Kushwah_Resume.pdf"
-                  className="h-12 px-4 rounded-lg border border-primary/30 flex items-center gap-2 font-mono text-xs text-primary hover:bg-primary hover:text-primary-foreground hover:shadow-neon transition-all duration-300"
-                >
-                  <FileText className="w-4 h-4" />
-                  Resume_PDF
-                </a>
+              </div>
+
+              <div>
+                <h4 className="font-heading text-sm font-semibold text-muted-foreground mb-4">
+                  Profiles &amp; Resume
+                </h4>
+                <div className="flex flex-wrap items-center gap-3">
+                  {socialLinks.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-11 h-11 rounded-xl border border-border/70 bg-secondary/50 flex items-center justify-center text-foreground hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all duration-300"
+                      aria-label={social.label}
+                    >
+                      <social.icon className="w-5 h-5" />
+                    </a>
+                  ))}
+                  <a
+                    href="/resume.pdf"
+                    download="Kushagra_Singh_Kushwah_Resume.pdf"
+                    className="h-11 px-4 rounded-xl border border-border/70 bg-secondary/50 flex items-center gap-2 font-heading text-xs font-semibold text-foreground hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all duration-300"
+                  >
+                    <FileText className="w-4 h-4" />
+                    Resume PDF
+                  </a>
+                </div>
               </div>
             </div>
+
+            <div className="tricolour-line rounded-full mt-8 opacity-80" />
           </div>
-          
-          {/* Contact Form - Terminal Style */}
-          <div className="bg-card border border-primary/30 rounded-lg overflow-hidden">
-            <div className="bg-muted/50 px-4 py-2 flex items-center gap-2 border-b border-primary/20">
-              <div className="w-3 h-3 rounded-full bg-destructive/70" />
-              <div className="w-3 h-3 rounded-full bg-yellow-500/70" />
-              <div className="w-3 h-3 rounded-full bg-accent/70" />
-              <span className="ml-4 font-mono text-sm text-muted-foreground">
-                contact_form.sh
-              </span>
-            </div>
-            
-            <form onSubmit={handleSubmit} className="p-6 space-y-4">
+
+          {/* Contact Form Card */}
+          <div className="glass-card rounded-2xl p-6 md:p-8">
+            <h3 className="font-heading text-2xl font-bold text-foreground mb-6">
+              Send a Message
+            </h3>
+
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="block font-mono text-sm text-muted-foreground mb-2">
-                  <span className="text-accent">$</span> enter --name
+                <label className="block font-heading text-sm font-medium text-foreground mb-2">
+                  Your Name
                 </label>
                 <input
                   type="text"
                   name="user_name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-background border border-primary/30 rounded px-4 py-2 font-mono text-primary focus:border-primary focus:outline-none focus:shadow-neon-sm transition-all"
-                  placeholder="Your Name"
+                  className="w-full h-11 bg-background border border-input rounded-md px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all"
+                  placeholder="Kushagra Singh"
                   required
                   disabled={isSubmitting}
                 />
               </div>
-              
+
               <div>
-                <label className="block font-mono text-sm text-muted-foreground mb-2">
-                  <span className="text-accent">$</span> enter --email
+                <label className="block font-heading text-sm font-medium text-foreground mb-2">
+                  Email Address
                 </label>
                 <input
                   type="email"
                   name="user_email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-background border border-primary/30 rounded px-4 py-2 font-mono text-primary focus:border-primary focus:outline-none focus:shadow-neon-sm transition-all"
-                  placeholder="your.email@example.com"
+                  className="w-full h-11 bg-background border border-input rounded-md px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all"
+                  placeholder="you@company.com"
                   required
                   disabled={isSubmitting}
                 />
               </div>
-              
+
               <div>
-                <label className="block font-mono text-sm text-muted-foreground mb-2">
-                  <span className="text-accent">$</span> enter --message
+                <label className="block font-heading text-sm font-medium text-foreground mb-2">
+                  Message
                 </label>
                 <textarea
                   name="message"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   rows={4}
-                  className="w-full bg-background border border-primary/30 rounded px-4 py-2 font-mono text-primary focus:border-primary focus:outline-none focus:shadow-neon-sm transition-all resize-none"
-                  placeholder="Type your message here..."
+                  className="w-full bg-background border border-input rounded-md px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all resize-none"
+                  placeholder="Share details about your project, role, or research collaboration..."
                   required
                   disabled={isSubmitting}
                 />
               </div>
-              
-              <Button type="submit" variant="neon" size="lg" className="w-full" disabled={isSubmitting}>
-                <Send className="w-4 h-4 mr-2" />
-                {isSubmitting ? 'Sending...' : 'Send_Message'}
+
+              <Button type="submit" variant="default" size="lg" className="w-full" disabled={isSubmitting}>
+                <Send className="w-4 h-4" />
+                {isSubmitting ? 'Sending...' : 'Send Message'}
               </Button>
             </form>
           </div>

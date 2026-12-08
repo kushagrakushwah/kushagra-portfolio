@@ -7,11 +7,11 @@ interface TypingEffectProps {
   pauseTime?: number;
 }
 
-const TypingEffect = ({ 
-  texts, 
-  typingSpeed = 100, 
-  deletingSpeed = 50, 
-  pauseTime = 2000 
+const TypingEffect = ({
+  texts,
+  typingSpeed = 85,
+  deletingSpeed = 45,
+  pauseTime = 2000,
 }: TypingEffectProps) => {
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
@@ -19,7 +19,7 @@ const TypingEffect = ({
 
   useEffect(() => {
     const text = texts[currentTextIndex];
-    
+
     const timeout = setTimeout(() => {
       if (!isDeleting) {
         if (currentText.length < text.length) {
@@ -41,9 +41,9 @@ const TypingEffect = ({
   }, [currentText, isDeleting, currentTextIndex, texts, typingSpeed, deletingSpeed, pauseTime]);
 
   return (
-    <span className="text-secondary">
+    <span className="text-accent font-heading font-medium">
       {currentText}
-      <span className="animate-pulse">|</span>
+      <span className="inline-block w-0.5 h-5 ml-1 align-middle bg-accent animate-pulse" />
     </span>
   );
 };
